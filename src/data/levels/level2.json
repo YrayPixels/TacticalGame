@@ -1,0 +1,128 @@
+{
+  "id": 2,
+  "name": "Strategic Expansion",
+  "description": "Expand your territory while defending against aggressive AI!",
+  "objective": "capture_all_enemies",
+  "background": "#1a4a2e",
+  "towers": [
+    {
+      "id": 0,
+      "x": 120,
+      "y": 120,
+      "team": "player",
+      "units": 15,
+      "level": 2
+    },
+    {
+      "id": 1,
+      "x": 120,
+      "y": 480,
+      "team": "player",
+      "units": 12,
+      "level": 1
+    },
+    {
+      "id": 2,
+      "x": 300,
+      "y": 80,
+      "team": "neutral",
+      "units": 8,
+      "level": 1
+    },
+    {
+      "id": 3,
+      "x": 300,
+      "y": 200,
+      "team": "neutral",
+      "units": 6,
+      "level": 1
+    },
+    {
+      "id": 4,
+      "x": 300,
+      "y": 320,
+      "team": "neutral",
+      "units": 9,
+      "level": 1
+    },
+    {
+      "id": 5,
+      "x": 300,
+      "y": 440,
+      "team": "neutral",
+      "units": 7,
+      "level": 1
+    },
+    {
+      "id": 6,
+      "x": 300,
+      "y": 560,
+      "team": "neutral",
+      "units": 5,
+      "level": 1
+    },
+    {
+      "id": 7,
+      "x": 480,
+      "y": 120,
+      "team": "enemy",
+      "units": 18,
+      "level": 2
+    },
+    {
+      "id": 8,
+      "x": 480,
+      "y": 300,
+      "team": "enemy",
+      "units": 14,
+      "level": 2
+    },
+    {
+      "id": 9,
+      "x": 480,
+      "y": 480,
+      "team": "enemy",
+      "units": 16,
+      "level": 2
+    },
+    {
+      "id": 10,
+      "x": 660,
+      "y": 200,
+      "team": "enemy",
+      "units": 20,
+      "level": 3
+    },
+    {
+      "id": 11,
+      "x": 660,
+      "y": 400,
+      "team": "enemy",
+      "units": 22,
+      "level": 3
+    }
+  ],
+  "aiSettings": {
+    "thinkingInterval": 1200,
+    "aggressionLevel": 0.8,
+    "minUnitsToAttack": 3,
+    "reinforceChance": 0.6,
+    "expansionChance": 0.9,
+    "defensiveMode": true,
+    "coordinationLevel": 0.7,
+    "powerUpUsage": true,
+    "retreatThreshold": 0.7,
+    "retreatDistance": 120
+  },
+  "gameSettings": {
+    "unitSpawnRate": 2000,
+    "maxUnitsPerTower": 25,
+    "unitSpeed": 120,
+    "maxConnectionsPerTower": 3
+  },
+  "specialRules": {
+    "enemyReinforcement": true,
+    "neutralTowerCapture": true,
+    "powerUpSpawns": true
+  }
+} 

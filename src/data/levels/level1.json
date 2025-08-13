@@ -1,0 +1,85 @@
+{
+  "id": 1,
+  "name": "First Contact",
+  "description": "Capture all enemy towers to win!",
+  "objective": "capture_all_enemies",
+  "background": "#2c5530",
+  "towers": [
+    {
+      "id": 0,
+      "x": 150,
+      "y": 150,
+      "team": "player",
+      "units": 10,
+      "level": 1
+    },
+    {
+      "id": 1,
+      "x": 400,
+      "y": 100,
+      "team": "neutral",
+      "units": 5,
+      "level": 1
+    },
+    {
+      "id": 2,
+      "x": 650,
+      "y": 150,
+      "team": "enemy",
+      "units": 8,
+      "level": 1
+    },
+    {
+      "id": 3,
+      "x": 200,
+      "y": 350,
+      "team": "neutral",
+      "units": 3,
+      "level": 1
+    },
+    {
+      "id": 4,
+      "x": 400,
+      "y": 300,
+      "team": "neutral",
+      "units": 7,
+      "level": 1
+    },
+    {
+      "id": 5,
+      "x": 600,
+      "y": 450,
+      "team": "neutral",
+      "units": 4,
+      "level": 1
+    },
+    {
+      "id": 6,
+      "x": 150,
+      "y": 500,
+      "team": "player",
+      "units": 6,
+      "level": 1
+    },
+    {
+      "id": 7,
+      "x": 650,
+      "y": 500,
+      "team": "enemy",
+      "units": 9,
+      "level": 1
+    }
+  ],
+  "aiSettings": {
+    "thinkingInterval": 4000,
+    "aggressionLevel": 0.6,
+    "minUnitsToAttack": 3,
+    "reinforceChance": 0.2,
+    "expansionChance": 0.3
+  },
+  "gameSettings": {
+    "unitSpawnRate": 2500,
+    "maxUnitsPerTower": 20,
+    "unitSpeed": 100
+  }
+} 

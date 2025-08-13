@@ -1,0 +1,146 @@
+{
+  "id": 3,
+  "name": "Final Conquest",
+  "description": "Face the ultimate challenge with coordinated enemy forces!",
+  "objective": "capture_all_enemies",
+  "background": "#0d2b1a",
+  "towers": [
+    {
+      "id": 0,
+      "x": 100,
+      "y": 100,
+      "team": "player",
+      "units": 20,
+      "level": 3
+    },
+    {
+      "id": 1,
+      "x": 100,
+      "y": 300,
+      "team": "player",
+      "units": 18,
+      "level": 2
+    },
+    {
+      "id": 2,
+      "x": 100,
+      "y": 500,
+      "team": "player",
+      "units": 16,
+      "level": 2
+    },
+    {
+      "id": 3,
+      "x": 250,
+      "y": 200,
+      "team": "neutral",
+      "units": 10,
+      "level": 1
+    },
+    {
+      "id": 4,
+      "x": 250,
+      "y": 400,
+      "team": "neutral",
+      "units": 8,
+      "level": 1
+    },
+    {
+      "id": 5,
+      "x": 400,
+      "y": 150,
+      "team": "enemy",
+      "units": 25,
+      "level": 3
+    },
+    {
+      "id": 6,
+      "x": 400,
+      "y": 350,
+      "team": "enemy",
+      "units": 22,
+      "level": 3
+    },
+    {
+      "id": 7,
+      "x": 400,
+      "y": 550,
+      "team": "enemy",
+      "units": 20,
+      "level": 3
+    },
+    {
+      "id": 8,
+      "x": 550,
+      "y": 100,
+      "team": "enemy",
+      "units": 28,
+      "level": 4
+    },
+    {
+      "id": 9,
+      "x": 550,
+      "y": 300,
+      "team": "enemy",
+      "units": 26,
+      "level": 4
+    },
+    {
+      "id": 10,
+      "x": 550,
+      "y": 500,
+      "team": "enemy",
+      "units": 24,
+      "level": 4
+    },
+    {
+      "id": 11,
+      "x": 700,
+      "y": 200,
+      "team": "enemy",
+      "units": 30,
+      "level": 5
+    },
+    {
+      "id": 12,
+      "x": 700,
+      "y": 400,
+      "team": "enemy",
+      "units": 32,
+      "level": 5
+    }
+  ],
+  "aiSettings": {
+    "thinkingInterval": 800,
+    "aggressionLevel": 0.95,
+    "minUnitsToAttack": 4,
+    "reinforceChance": 0.8,
+    "expansionChance": 0.95,
+    "defensiveMode": true,
+    "coordinationLevel": 0.9,
+    "powerUpUsage": true,
+    "retreatThreshold": 0.6,
+    "retreatDistance": 150,
+    "allianceFormation": true,
+    "territoryControl": true
+  },
+  "gameSettings": {
+    "unitSpawnRate": 1500,
+    "maxUnitsPerTower": 35,
+    "unitSpeed": 140,
+    "maxConnectionsPerTower": 4,
+    "enemyReinforcementRate": 1.5
+  },
+  "specialRules": {
+    "enemyReinforcement": true,
+    "neutralTowerCapture": true,
+    "powerUpSpawns": true,
+    "enemyAlliances": true,
+    "territoryControl": true,
+    "dynamicDifficulty": true
+  },
+  "powerUps": {
+    "spawnRate": 0.1,
+    "types": ["speed_boost", "unit_boost", "tower_heal", "enemy_weaken"]
+  }
+} 
