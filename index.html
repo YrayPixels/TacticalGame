@@ -5,143 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="theme-color" content="#2c5530">
     <title>Tower War: Tactical Conquest</title>
-    <style>
-        * {
-            box-sizing: border-box;
+    <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <div id="loading">
+            <h1>Tower War</h1>
+            <div class="spinner"></div>
+            <p>Loading Tactical Conquest...</p>
+        </div>
+        <!-- Orientation warning for mobile -->
+        <div class="orientation-warning">
+            <h2>🔄 Please Rotate Your Device</h2>
+            <p>For the best gaming experience, please rotate your device to portrait mode.</p>
+        </div>
+        <!-- Fullscreen button -->
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen">
+            ⛶
+        </button>
+        <div id="game-container"></div>
+        <script>
+            // Fullscreen functionality
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => {
+                        console.log('Error attempting to enable fullscreen:', err);
+                    });
+                } else {
+                    document.exitFullscreen();
+                }
         }
         
-        body {
-            margin: 0;
-            padding: 0;
-            background: #1a1a1a;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            -webkit-tap-highlight-color: transparent;
-            -webkit-touch-callout: none;
-            -webkit-user-select: none;
-            user-select: none;
-        }
-        
-        #game-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            height: 100vh;
-            position: relative;
-        }
-        
-        canvas {
-            display: block;
-            max-width: 100%;
-            max-height: 100%;
-            image-rendering: pixelated;
-            image-rendering: -moz-crisp-edges;
-            image-rendering: crisp-edges;
-            touch-action: manipulation;
-        }
-        
-        /* Loading screen */
-        #loading {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: white;
-            text-align: center;
-            z-index: 1000;
-            font-size: 16px;
-        }
-        
-        .spinner {
-            border: 4px solid #333;
-            border-top: 4px solid #fff;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Responsive design */
-        @media (max-width: 768px) {
-            #loading {
-                font-size: 14px;
+                // Show orientation warning on small landscape screens
+                function checkOrientation() {
+                    const warning = document.querySelector('.orientation-warning');
+                    if (window.innerHeight < 500 && window.innerWidth > window.innerHeight) {
+                        warning.style.display = 'flex';
+                    } else {
+                        warning.style.display = 'none';
+                    }
             }
-            
-            .spinner {
-                width: 30px;
-                height: 30px;
-                border-width: 3px;
-            }
-        }
         
-        @media (max-width: 480px) {
-            #loading {
-                font-size: 12px;
-            }
-            
-            .spinner {
-                width: 25px;
-                height: 25px;
-                border-width: 2px;
-            }
-        }
+                // Check orientation on load and resize
+                window.addEventListener('load', checkOrientation);
+                window.addEventListener('resize', checkOrientation);
+                window.addEventListener('orientationchange', checkOrientation);
         
-        /* Landscape orientation adjustments */
-        @media (orientation: landscape) and (max-height: 500px) {
-            #loading {
-                font-size: 12px;
-            }
-            
-            .spinner {
-                width: 20px;
-                height: 20px;
-                margin: 10px auto;
-            }
-        }
+                // Prevent context menu
+                document.addEventListener('contextmenu', e => e.preventDefault());
         
-        /* High DPI displays */
-        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-            canvas {
-                image-rendering: -webkit-optimize-contrast;
-                image-rendering: crisp-edges;
+                // Prevent zoom on double tap
+                let lastTouchEnd = 0;
+                document.addEventListener('touchend', e => {
+                    const now = (new Date()).getTime();
+                    if (now - lastTouchEnd <= 300) {
+                        e.preventDefault();
             }
-        }
-        
-        /* Touch device optimizations */
-        @media (hover: none) and (pointer: coarse) {
-            body {
-                cursor: pointer;
-            }
-        }
-        
-        /* Prevent zoom on iOS */
-        @media screen and (-webkit-min-device-pixel-ratio: 0) {
-            select,
-            textarea,
-            input {
-                font-size: 16px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div id="loading">
-        <div class="spinner"></div>
-        <p>Loading Tower War...</p>
-    </div>
-    <div id="game-container"></div>
+                lastTouchEnd = now;
+            }, false);
+            </script>
+    
     <script type="module" src="/src/main.js"></script>
 </body>
 </html> 

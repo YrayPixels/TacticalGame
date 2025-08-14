@@ -9,6 +9,98 @@ export default class OnboardingDataManager {
             towerColor: '#FF0000',
             playerColor: '#0000FF'
         };
+        
+        // Load saved onboarding state
+        this.loadOnboardingState();
+    }
+
+    // Save onboarding progress to localStorage
+    saveOnboardingState() {
+        try {
+            const onboardingState = {
+                isCompleted: false,
+                currentStep: this.scene.currentStep || 0,
+                playerData: { ...this.playerData },
+                lastSaved: new Date().toISOString(),
+                version: '1.0.0'
+            };
+            
+            localStorage.setItem('onboarding_state', JSON.stringify(onboardingState));
+            console.log('✅ Onboarding state saved');
+        } catch (error) {
+            console.error('❌ Failed to save onboarding state:', error);
+        }
+    }
+
+    // Load onboarding state from localStorage
+    loadOnboardingState() {
+        try {
+            const savedState = localStorage.getItem('onboarding_state');
+            if (savedState) {
+                const state = JSON.parse(savedState);
+                
+                // Check if onboarding was completed
+                if (state.isCompleted) {
+                    this._isOnboardingCompleted = true;
+                    this.completedPlayerData = state.playerData;
+                    console.log('✅ Onboarding already completed');
+                    return;
+                }
+                
+                // Restore partial progress
+                if (state.playerData) {
+                    this.playerData = { ...state.playerData };
+                    this.scene.currentStep = state.currentStep || 0;
+                    console.log('✅ Onboarding progress restored from step', this.scene.currentStep);
+                }
+            }
+        } catch (error) {
+            console.error('❌ Failed to load onboarding state:', error);
+        }
+    }
+
+    // Mark onboarding as completed
+    completeOnboarding() {
+        try {
+            const onboardingState = {
+                isCompleted: true,
+                currentStep: 0,
+                playerData: { ...this.playerData },
+                completedAt: new Date().toISOString(),
+                version: '1.0.0'
+            };
+            
+            localStorage.setItem('onboarding_state', JSON.stringify(onboardingState));
+            localStorage.setItem('onboarding_completed', 'true');
+            this._isOnboardingCompleted = true;
+            console.log('✅ Onboarding marked as completed');
+        } catch (error) {
+            console.error('❌ Failed to mark onboarding as completed:', error);
+        }
+    }
+
+    // Check if onboarding is completed
+    get isOnboardingCompleted() {
+        return this._isOnboardingCompleted || localStorage.getItem('onboarding_completed') === 'true';
+    }
+
+    // Get completed player data
+    getCompletedPlayerData() {
+        return this.completedPlayerData || null;
+    }
+
+    // Reset onboarding state (for testing or restart)
+    resetOnboardingState() {
+        try {
+            localStorage.removeItem('onboarding_state');
+            localStorage.removeItem('onboarding_completed');
+            this._isOnboardingCompleted = false;
+            this.completedPlayerData = null;
+            this.resetPlayerData();
+            console.log('✅ Onboarding state reset');
+        } catch (error) {
+            console.error('❌ Failed to reset onboarding state:', error);
+        }
     }
 
     async loadFactions() {
@@ -107,6 +199,9 @@ export default class OnboardingDataManager {
 
     updatePlayerData(field, value) {
         this.playerData[field] = value;
+        
+        // Auto-save progress when data changes
+        this.saveOnboardingState();
     }
 
     getPlayerData() {
@@ -119,6 +214,9 @@ export default class OnboardingDataManager {
 
     selectFaction(factionId) {
         this.playerData.factionId = factionId;
+        
+        // Auto-save progress when faction is selected
+        this.saveOnboardingState();
     }
 
     resetPlayerData() {

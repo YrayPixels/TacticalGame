@@ -6,18 +6,51 @@ export default class ImageManager {
     }
     
     preload() {
-        // Load tower images
-        this.scene.load.image('bluetower', 'assets/towers/bluetower.png');
-        this.scene.load.image('redtower', 'assets/towers/redtower.png');
-        this.scene.load.image('yellowtower', 'assets/towers/yellowtower.png');
-        
-        // Load sprite sheet for units
-        this.scene.load.spritesheet('spritesheet', 'assets/spritesheet.png', {
-            frameWidth: 64,
-            frameHeight: 64,
-            margin: 0,
-            spacing: 0
-        });
+        try {
+          console.log("ImageManager: Starting image preload...");
+
+          // Load tower images with error handling
+          const towerImages = [
+            { key: "bluetower", path: "assets/towers/bluetower.png" },
+            { key: "redtower", path: "assets/towers/redtower.png" },
+            { key: "yellowtower", path: "assets/towers/yellowtower.png" },
+          ];
+
+          towerImages.forEach((image) => {
+            try {
+              this.scene.load.image(image.key, image.path);
+              console.log(
+                `ImageManager: Loaded ${image.key} from ${image.path}`
+              );
+            } catch (error) {
+              console.warn(`ImageManager: Failed to load ${image.key}:`, error);
+            }
+          });
+
+          // Load sprite sheet with error handling
+          try {
+            this.scene.load.spritesheet(
+              "spritesheet",
+              "assets/spritesheet.png",
+              {
+                frameWidth: 64,
+                frameHeight: 64,
+                margin: 0,
+                spacing: 0,
+              }
+            );
+            console.log(
+              "ImageManager: Loaded spritesheet from assets/spritesheet.png"
+            );
+          } catch (error) {
+            console.warn("ImageManager: Failed to load spritesheet:", error);
+          }
+
+          console.log("ImageManager: Image preload completed");
+        } catch (error) {
+          console.error("ImageManager: Critical error during preload:", error);
+          // Don't let image errors crash the game
+        }
     }
     
     createImage(x, y, key, config = {}) {

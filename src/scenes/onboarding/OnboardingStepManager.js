@@ -53,12 +53,236 @@ export default class OnboardingStepManager {
         const stepTitle = this.createResponsiveText(0, -120, 'Choose Your Faction', 'title');
         this.stepContainer.add(stepTitle);
         
-        this.scene.dataManager.getFactions().forEach((faction, index) => {
-            const factionButton = this.scene.createFactionButton(faction, index);
-            factionButton.setPosition(0, -60 + (index * 80));
-            this.stepContainer.add(factionButton);
+        const factions = this.scene.dataManager.getFactions();
+
+        // Create a dropdown select list
+        const dropdownContainer = this.scene.add.container(0.5, -40);
+        
+        // Responsive dropdown sizing based on screen size
+        const screenWidth = this.scene.scale.width;
+        let dropdownWidth, dropdownHeight, fontSize, padding;
+
+        if (screenWidth < 480) {
+          // Very small mobile (portrait)
+          dropdownWidth = 280;
+          dropdownHeight = 40;
+          fontSize = "12px";
+          padding = 10;
+        } else if (screenWidth < 768) {
+          // Mobile (portrait)
+          dropdownWidth = 320;
+          dropdownHeight = 45;
+          fontSize = "14px";
+          padding = 12;
+        } else if (screenWidth < 1024) {
+          // Tablet
+          dropdownWidth = 360;
+          dropdownHeight = 50;
+          fontSize = "16px";
+          padding = 15;
+        } else {
+          // Desktop
+          dropdownWidth = 400;
+          dropdownHeight = 55;
+          fontSize = "18px";
+          padding = 18;
+        }
+
+        // Create dropdown background
+        const dropdownBg = this.scene.add.graphics();
+        dropdownBg.fillStyle(0x333333, 0.9);
+        dropdownBg.fillRoundedRect(
+          -dropdownWidth / 2,
+          -dropdownHeight / 2,
+          dropdownWidth,
+          dropdownHeight,
+          8
+        );
+        dropdownBg.lineStyle(2, 0xffffff, 0.7);
+        dropdownBg.strokeRoundedRect(
+          -dropdownWidth / 2,
+          -dropdownHeight / 2,
+          dropdownWidth,
+          dropdownHeight,
+          8
+        );
+
+        // Create dropdown arrow (down arrow)
+        const arrowSize = dropdownHeight * 0.3;
+        const arrowX = dropdownWidth / 2 - padding - arrowSize / 2;
+        const dropdownArrow = this.scene.add.graphics();
+        dropdownArrow.fillStyle(0xffffff, 1);
+        dropdownArrow.fillTriangle(
+          arrowX - arrowSize / 2, -arrowSize / 3,
+          arrowX + arrowSize / 2, -arrowSize / 3,
+          arrowX, arrowSize / 3
+        );
+
+        // Create placeholder text
+        const placeholderText = this.scene.add.text(
+          -dropdownWidth / 2 + padding,
+          0,
+          'Select a faction...',
+          {
+            fontSize: this.scene.getResponsiveFontSize(fontSize),
+            fill: "#cccccc",
+            fontFamily: "Xirod",
+          }
+        );
+        placeholderText.setOrigin(0, 0.5);
+
+        // Create selected faction text (initially hidden)
+        const selectedFactionText = this.scene.add.text(
+          -dropdownWidth / 2 + padding,
+          0,
+          '',
+          {
+            fontSize: this.scene.getResponsiveFontSize(fontSize),
+            fill: "#ffffff",
+            fontFamily: "Xirod",
+            fontWeight: "bold",
+          }
+        );
+        selectedFactionText.setOrigin(0, 0.5);
+        selectedFactionText.setVisible(false);
+
+        // Create dropdown options container (initially hidden)
+        const optionsContainer = this.scene.add.container(0, dropdownHeight / 2 + 5);
+        optionsContainer.setVisible(false);
+
+        // Create options background
+        const optionsBg = this.scene.add.graphics();
+        optionsBg.fillStyle(0x222222, 0.95);
+        optionsBg.fillRoundedRect(
+          -dropdownWidth / 2,
+          0,
+          dropdownWidth,
+          factions.length * (dropdownHeight - 10) + 10,
+          8
+        );
+        optionsBg.lineStyle(2, 0xffffff, 0.5);
+        optionsBg.strokeRoundedRect(
+          -dropdownWidth / 2,
+          0,
+          dropdownWidth,
+          factions.length * (dropdownHeight - 10) + 10,
+          8
+        );
+
+        // Create faction options
+        factions.forEach((faction, index) => {
+          const optionContainer = this.scene.add.container(0, index * (dropdownHeight - 10) + 5);
+          
+          // Option background
+          const optionBg = this.scene.add.graphics();
+          optionBg.fillStyle(0x333333, 0.8);
+          optionBg.fillRoundedRect(
+            -dropdownWidth / 2 + 5,
+            0,
+            dropdownWidth - 10,
+            dropdownHeight - 15,
+            6
+          );
+          
+          // Faction color indicator
+          const colorIndicator = this.scene.add.graphics();
+          const indicatorSize = (dropdownHeight - 15) * 0.4;
+          const indicatorX = -dropdownWidth / 2 + padding + indicatorSize / 2;
+          colorIndicator.fillStyle(
+            Phaser.Display.Color.ValueToColor(faction.color).color,
+            1
+          );
+          colorIndicator.fillCircle(indicatorX, (dropdownHeight - 15) / 2, indicatorSize);
+          colorIndicator.lineStyle(1, 0xffffff, 1);
+          colorIndicator.strokeCircle(indicatorX, (dropdownHeight - 15) / 2, indicatorSize);
+
+          // Faction name
+          const optionText = this.scene.add.text(
+            indicatorX + indicatorSize / 2 + padding,
+            (dropdownHeight - 15) / 2,
+            faction.name,
+            {
+              fontSize: this.scene.getResponsiveFontSize(fontSize),
+              fill: "#ffffff",
+              fontFamily: "Xirod",
+            }
+          );
+          optionText.setOrigin(0, 0.5);
+
+          optionContainer.add([optionBg, colorIndicator, optionText]);
+          optionContainer.setSize(dropdownWidth - 10, dropdownHeight - 15);
+          optionContainer.setInteractive();
+
+          // Hover effects
+          optionContainer.on("pointerover", () => {
+            optionBg.clear();
+            optionBg.fillStyle(0x444444, 0.9);
+            optionBg.fillRoundedRect(
+              -dropdownWidth / 2 + 5,
+              0,
+              dropdownWidth - 10,
+              dropdownHeight - 15,
+              6
+            );
+          });
+
+          optionContainer.on("pointerout", () => {
+            optionBg.clear();
+            optionBg.fillStyle(0x333333, 0.8);
+            optionBg.fillRoundedRect(
+              -dropdownWidth / 2 + 5,
+              0,
+              dropdownWidth - 10,
+              dropdownHeight - 15,
+              6
+            );
+          });
+
+          // Click handler
+          optionContainer.on("pointerdown", () => {
+            this.scene.selectFaction(faction.id);
+            selectedFactionText.setText(faction.name);
+            selectedFactionText.setVisible(true);
+            placeholderText.setVisible(false);
+            optionsContainer.setVisible(false);
+            dropdownArrow.setRotation(0); // Reset arrow rotation
+          });
+
+          optionsContainer.add(optionContainer);
         });
+
+        // Add all elements to options container
+        optionsContainer.add([optionsBg]);
+        optionsContainer.add(optionsContainer.children.slice(1)); // Add faction options
+
+        // Make dropdown interactive
+        const dropdownArea = this.scene.add.rectangle(0, 0, dropdownWidth, dropdownHeight, 0x000000, 0);
+        dropdownArea.setOrigin(0.5);
+        dropdownArea.setInteractive();
+
+        // Toggle dropdown on click
+        dropdownArea.on("pointerdown", () => {
+          const isVisible = optionsContainer.visible;
+          optionsContainer.setVisible(!isVisible);
+          dropdownArrow.setRotation(isVisible ? 0 : Math.PI); // Rotate arrow
+        });
+
+        // Add all elements to dropdown container
+        dropdownContainer.add([
+          dropdownBg, 
+          dropdownArrow, 
+          placeholderText, 
+          selectedFactionText, 
+          optionsContainer,
+          dropdownArea
+        ]);
+
+        this.stepContainer.add(dropdownContainer);
+        
+        console.log(`📱 Faction dropdown: ${factions.length} options (${screenWidth}x${this.scene.scale.height})`);
     }
+
+
 
     showCustomizationStep() {
         const stepTitle = this.createResponsiveText(0, -120, 'Customize Your Colors', 'title');
@@ -101,16 +325,30 @@ export default class OnboardingStepManager {
     }
 
     showCompletionStep() {
-        const stepTitle = this.createResponsiveText(0, -80, 'Ready to Battle!', 'title');
-        
-        const playerData = this.scene.dataManager.getPlayerData();
-        const faction = this.scene.dataManager.getFactions().find(f => f.id === playerData.factionId);
-        const summary = this.createResponsiveText(0, -20, 
-            `Username: ${playerData.username}\nFaction: ${faction?.name || 'Unknown'}`, 
-            'subtitle'
-        );
-        
-        this.stepContainer.add([stepTitle, summary]);
+      const stepTitle = this.createResponsiveText(
+        0,
+        -80,
+        "Ready to Battle!",
+        "title"
+      );
+
+      const playerData = this.scene.dataManager.getPlayerData();
+      const faction = this.scene.dataManager
+        .getFactions()
+        .find((f) => f.id === playerData.factionId);
+      const summary = this.createResponsiveText(
+        0,
+        -20,
+        `Username: ${playerData.username}\nFaction: ${
+          faction?.name || "Unknown"
+        }`,
+        "subtitle"
+      );
+
+      this.stepContainer.add([stepTitle, summary]);
+
+      // Mark onboarding as completed
+      this.scene.dataManager.completeOnboarding();
     }
     
     createTowerPreview(color) {
@@ -273,5 +511,34 @@ export default class OnboardingStepManager {
             const scale = maxHeight / textElement.height;
             textElement.setScale(Math.max(0.5, scale));
         }
+    }
+
+    // Responsive resize method
+    resize() {
+        console.log('🔄 Resizing OnboardingStepManager...');
+        
+        // Get current scale factors
+        const scaleX = this.scene.scale.width / 1920;
+        const scaleY = this.scene.scene.height / 1080;
+        const scale = Math.min(scaleX, scaleY);
+        
+        // Update step container if exists
+        if (this.stepContainer) {
+            this.stepContainer.setPosition(0, 0);
+        }
+        
+        // Re-render current step with new dimensions
+        if (this.currentStep !== undefined) {
+            this.showCurrentStep();
+        }
+        
+        console.log(`✅ OnboardingStepManager resized (scale: ${scale.toFixed(2)})`);
+    }
+
+    // Get responsive scale factor
+    getScale() {
+        const scaleX = this.scene.scale.width / 1920;
+        const scaleY = this.scene.scale.height / 1080;
+        return Math.min(scaleX, scaleY);
     }
 }

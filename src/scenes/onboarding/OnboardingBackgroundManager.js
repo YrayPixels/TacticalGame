@@ -58,7 +58,7 @@ export default class OnboardingBackgroundManager {
     addMobileBackgroundPatterns() {
         if (this.scene.scale.width > 768) return; // Only for mobile
         
-        const patternContainer = this.scene.add.container(0, 0);
+        this.patternContainer = this.scene.add.container(0, 0);
         
         // Add subtle grid pattern
         const gridGraphics = this.scene.add.graphics();
@@ -78,7 +78,7 @@ export default class OnboardingBackgroundManager {
             gridGraphics.lineTo(this.scene.scale.width, i * gridSize);
         }
         
-        patternContainer.add(gridGraphics);
+        this.patternContainer.add(gridGraphics);
         
         // Add subtle corner decorations
         const cornerSize = 30;
@@ -88,40 +88,72 @@ export default class OnboardingBackgroundManager {
         const topLeft = this.scene.add.graphics();
         topLeft.lineStyle(2, 0x4CAF50, cornerAlpha);
         topLeft.strokeRect(20, 20, cornerSize, cornerSize);
-        patternContainer.add(topLeft);
+        this.patternContainer.add(topLeft);
         
         // Top-right corner
         const topRight = this.scene.add.graphics();
         topRight.lineStyle(2, 0x4CAF50, cornerAlpha);
         topRight.strokeRect(this.scene.scale.width - 20 - cornerSize, 20, cornerSize, cornerSize);
-        patternContainer.add(topRight);
+        this.patternContainer.add(topRight);
         
         // Bottom-left corner
         const bottomLeft = this.scene.add.graphics();
         bottomLeft.lineStyle(2, 0x4CAF50, cornerAlpha);
         bottomLeft.strokeRect(20, this.scene.scale.height - 20 - cornerSize, cornerSize, cornerSize);
-        patternContainer.add(bottomLeft);
+        this.patternContainer.add(bottomLeft);
         
         // Bottom-right corner
         const bottomRight = this.scene.add.graphics();
         bottomRight.lineStyle(2, 0x4CAF50, cornerAlpha);
         bottomRight.strokeRect(this.scene.scale.width - 20 - cornerSize, this.scene.scale.height - 20 - cornerSize, cornerSize, cornerSize);
-        patternContainer.add(bottomRight);
+        this.patternContainer.add(bottomRight);
         
-        return patternContainer;
+        return this.patternContainer;
     }
 
     // Add responsive background effects based on device
     addResponsiveEffects() {
-        const responsiveSettings = this.getResponsiveSettings();
-        
-        if (responsiveSettings.isMobile) {
-            // Add mobile-specific background effects
-            this.addMobileBackgroundPatterns();
-        } else if (responsiveSettings.isDesktop) {
-            // Add desktop-specific background effects
-            this.addDesktopBackgroundEffects();
-        }
+      // Add mobile-specific background patterns
+      this.addMobileBackgroundPatterns();
+
+      // Add responsive particle effects
+      this.addResponsiveParticles();
+
+      // Add responsive lighting effects
+      this.addResponsiveLighting();
+    }
+
+    // Responsive resize method
+    resize() {
+      console.log("🔄 Resizing OnboardingBackgroundManager...");
+
+      // Update background scale
+      this.updateBackgroundScale();
+
+      // Update overlay
+      this.updateOverlay();
+
+      // Update mobile patterns if they exist
+      if (this.patternContainer) {
+        this.patternContainer.destroy();
+        this.addMobileBackgroundPatterns();
+      }
+
+      // Update particles if they exist
+      if (this.particleContainer) {
+        this.particleContainer.destroy();
+        this.addResponsiveParticles();
+      }
+
+      // Update lighting if it exists
+      if (this.lightingContainer) {
+        this.lightingContainer.destroy();
+        this.addResponsiveLighting();
+      }
+
+      console.log(
+        `✅ OnboardingBackgroundManager resized to ${this.scene.scale.width}x${this.scene.scale.height}`
+      );
     }
 
     addDesktopBackgroundEffects() {
@@ -165,6 +197,63 @@ export default class OnboardingBackgroundManager {
         } else {
             return { isMobile: false, isTablet: false, isDesktop: true };
         }
+    }
+
+    // Add responsive particle effects
+    addResponsiveParticles() {
+        this.particleContainer = this.scene.add.container(0, 0);
+        
+        // Create floating particles based on screen size
+        const particleCount = this.scene.scale.width < 768 ? 10 : 20;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = this.scene.add.graphics();
+            particle.fillStyle(0x4CAF50, 0.3);
+            particle.fillCircle(0, 0, Math.random() * 3 + 1);
+            
+            const x = Math.random() * this.scene.scale.width;
+            const y = Math.random() * this.scene.scale.height;
+            particle.setPosition(x, y);
+            
+            // Add floating animation
+            this.scene.tweens.add({
+                targets: particle,
+                y: y + (Math.random() * 100 - 50),
+                alpha: Math.random() * 0.5 + 0.1,
+                duration: Math.random() * 5000 + 3000,
+                yoyo: true,
+                repeat: -1,
+                ease: 'Sine.easeInOut'
+            });
+            
+            this.particleContainer.add(particle);
+        }
+        
+        return this.particleContainer;
+    }
+
+    // Add responsive lighting effects
+    addResponsiveLighting() {
+        this.lightingContainer = this.scene.add.container(0, 0);
+        
+        // Add subtle lighting effects
+        const lighting = this.scene.add.graphics();
+        lighting.fillStyle(0x4CAF50, 0.1);
+        lighting.fillCircle(this.scene.scale.width / 2, this.scene.scale.height / 2, 200);
+        
+        this.lightingContainer.add(lighting);
+        
+        // Animate lighting
+        this.scene.tweens.add({
+            targets: lighting,
+            alpha: 0.2,
+            duration: 3000,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+        
+        return this.lightingContainer;
     }
 
     // Clean up background elements

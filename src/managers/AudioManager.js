@@ -50,18 +50,40 @@ export default class AudioManager {
     }
     
     preload() {
-        // Load audio files
-        this.scene.load.audio('bgm_menu', 'assets/audio/entry.wav');
-        this.scene.load.audio('bgm_battle', 'assets/audio/battle.wav');
-        this.scene.load.audio('sfx_unit_spawn', 'assets/audio/spawn.wav');
-        this.scene.load.audio('sfx_tower_capture', 'assets/audio/coins.wav');
-        this.scene.load.audio('sfx_button_click', 'assets/audio/clicker.wav');
-        this.scene.load.audio('sfx_unit_move', 'assets/audio/marching.mp3');
-        this.scene.load.audio('sfx_tower_level_up', 'assets/audio/levelup.wav');
-        this.scene.load.audio('sfx_victory', 'assets/audio/coins.wav');
-        this.scene.load.audio('sfx_defeat', 'assets/audio/clicker.wav');
-        this.scene.load.audio('sfx_connection_created', 'assets/audio/clicker.wav');
-        this.scene.load.audio('sfx_connection_removed', 'assets/audio/clicker.wav');
+        try {
+          console.log("AudioManager: Starting audio preload...");
+
+          // Load audio files with error handling
+          const audioFiles = [
+            { key: "bgm_menu", path: "assets/audio/entry.wav" },
+            { key: "bgm_battle", path: "assets/audio/battle.wav" },
+            { key: "sfx_unit_spawn", path: "assets/audio/spawn.wav" },
+            { key: "sfx_tower_capture", path: "assets/audio/coins.wav" },
+            { key: "sfx_button_click", path: "assets/audio/clicker.wav" },
+            { key: "sfx_unit_move", path: "assets/audio/marching.mp3" },
+            { key: "sfx_tower_level_up", path: "assets/audio/levelup.wav" },
+            { key: "sfx_victory", path: "assets/audio/coins.wav" },
+            { key: "sfx_defeat", path: "assets/audio/clicker.wav" },
+            { key: "sfx_connection_created", path: "assets/audio/clicker.wav" },
+            { key: "sfx_connection_removed", path: "assets/audio/clicker.wav" },
+          ];
+
+          audioFiles.forEach((audio) => {
+            try {
+              this.scene.load.audio(audio.key, audio.path);
+              console.log(
+                `AudioManager: Loaded ${audio.key} from ${audio.path}`
+              );
+            } catch (error) {
+              console.warn(`AudioManager: Failed to load ${audio.key}:`, error);
+            }
+          });
+
+          console.log("AudioManager: Audio preload completed");
+        } catch (error) {
+          console.error("AudioManager: Critical error during preload:", error);
+          // Don't let audio errors crash the game
+        }
     }
     
     playMusic(key, loop = true, fadeIn = true) {
